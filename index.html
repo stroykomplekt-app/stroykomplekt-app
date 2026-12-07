@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стройкомплект</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141414;color:#fff;font-family:Arial,sans-serif}
+main{max-width:600px;margin:auto;padding:20px 16px}
+header{padding:25px 0;text-align:center}
+h1{font-size:25px;color:#dfbd83;margin:10px 0}
+h2{font-size:21px}
+p{line-height:1.5;color:#bcbcbc}
+.logo{font-size:38px;color:#dfbd83}
+.subtitle{font-size:12px;letter-spacing:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{cursor:pointer;font-size:15px;border:0;border-radius:14px;padding:18px;text-align:left;background:#252525;color:white;width:100%;margin-bottom:10px}
+button.gold{background:#dfbd83;color:#171717;font-weight:bold;text-align:center}
+.tile{min-height:110px;border:1px solid #383838}
+.tile span{display:block;font-size:26px;margin-bottom:12px}
+.panel{background:#202020;padding:18px;border-radius:16px;margin:16px 0}
+input,textarea,select{width:100%;padding:14px;margin:8px 0 15px;border:1px solid #555;border-radius:10px;background:#292929;color:white;font-size:16px}
+label{font-size:14px;color:#dfbd83}
+a{color:#dfbd83}
+footer{text-align:center;color:#888;font-size:12px;padding:25px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">◆</div>
+<h1>СТРОЙКОМПЛЕКТ</h1>
+<div class="subtitle">ОПТОВЫЕ ПОСТАВКИ</div>
+</header>
+
+<section id="home">
+<h2>Ваш надёжный поставщик</h2>
+<p>Электротехническая продукция и комплексное снабжение объектов.</p>
+<button class="gold" onclick="show('order')">＋ Оформить заказ</button>
+<div class="grid">
+<button class="tile" onclick="show('catalog')"><span>▦</span>Ассортимент</button>
+<button class="tile" onclick="show('brands')"><span>◆</span>Производители</button>
+<button class="tile" onclick="show('order')"><span>▤</span>Расчёт проекта</button>
+<button class="tile" onclick="show('orders')"><span>☷</span>Мои заявки</button>
+<button class="tile" onclick="show('offers')"><span>％</span>Акции и новинки</button>
+<button class="tile" onclick="show('delivery')"><span>▣</span>Доставка</button>
+<button class="tile" onclick="show('contact')"><span>☎</span>Мой менеджер</button>
+<button class="tile" onclick="show('contact')"><span>⌖</span>Контакты</button>
+</div>
+<div class="panel">
+<h2>Комплектация объектов</h2>
+<p>Подбор оборудования, расчёт спецификаций и индивидуальные условия сотрудничества.</p>
+<button class="gold" onclick="show('order')">Запросить предложение</button>
+</div>
+</section>
+
+<section id="catalog" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Ассортимент</h2>
+<div id="categories"></div>
+<p>Демонстрационные категории. Наличие уточняется у менеджера.</p>
+</section>
+
+<section id="brands" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Производители</h2>
+<div class="panel">
+<h2>WERKEL</h2>
+<p>Розетки, выключатели и электроустановочные изделия.</p>
+<button onclick="choose('WERKEL')">Запросить продукцию →</button>
+</div>
+<p>Другие производители будут добавлены после согласования ассортимента.</p>
+</section>
+
+<section id="order" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Новая заявка</h2>
+<form id="orderForm">
+<label>Название объекта</label>
+<input id="object" placeholder="Например, жилой комплекс">
+<label>Категория продукции</label>
+<select id="category">
+<option>Любая категория</option>
+<option>Кабель и провод</option>
+<option>Розетки и выключатели</option>
+<option>Автоматика</option>
+<option>Освещение</option>
+<option>Электромонтажные материалы</option>
+<option>Щитовое оборудование</option>
+<option>Прочая продукция</option>
+</select>
+<label>Производитель</label>
+<input id="brand" placeholder="Название бренда">
+<label>Перечень продукции и количество</label>
+<textarea id="items" rows="6" required placeholder="Наименование, артикул, количество"></textarea>
+<label>Способ получения</label>
+<select id="deliveryType">
+<option>Самовывоз</option>
+<option>Доставка</option>
+<option>Уточнить у менеджера</option>
+</select>
+<button class="gold" type="submit">Сформировать заявку</button>
+</form>
+</section>
+
+<section id="result" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Заявка сформирована</h2>
+<div class="panel" id="summary" style="white-space:pre-wrap"></div>
+<button class="gold" onclick="shareOrder()">Поделиться в Telegram</button>
+<p>Выберите чат менеджера для отправки. Автоматическая отправка пока не подключена.</p>
+</section>
+
+<section id="orders" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Мои заявки</h2>
+<div id="history"></div>
+<button onclick="clearHistory()">Очистить черновики</button>
+<p>Черновики хранятся только на этом устройстве.</p>
+</section>
+
+<section id="offers" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Акции и новинки</h2>
+<p>Актуальные предложения появятся после согласования с компанией.</p>
+</section>
+
+<section id="delivery" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Доставка и самовывоз</h2>
+<p>Стоимость и сроки доставки согласовываются индивидуально.</p>
+<button class="gold" onclick="show('order')">Запросить расчёт</button>
+</section>
+
+<section id="contact" hidden>
+<button onclick="show('home')">← На главную</button>
+<h2>Контакты</h2>
+<p>ТД «Стройкомплект»</p>
+<a href="https://td-strojkomplekt.clients.site/">Сайт компании и контакты →</a>
+</section>
+
+<footer>СТРОЙКОМПЛЕКТ © 2026<br>Демонстрационная версия</footer>
+</main>
+<script>
+let currentOrder='';
+const el=id=>document.getElementById(id);
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.hidden=true);
+el(id).hidden=false;
+if(id==='orders') renderHistory();
+window.scrollTo(0,0);
+}
+const cats=['Кабель и провод','Розетки и выключатели','Автоматика','Освещение','Электромонтажные материалы','Щитовое оборудование','Прочая продукция'];
+cats.forEach(c=>{
+const b=document.createElement('button');
+b.textContent=c+' →';
+b.onclick=()=>{el('category').value=c;show('order')};
+el('categories').appendChild(b);
+});
+function choose(brand){
+el('brand').value=brand;
+show('order');
+}
+function getHistory(){
+try{return JSON.parse(localStorage.getItem('orders')||'[]')}catch(e){return []}
+}
+el('orderForm').onsubmit=function(e){
+e.preventDefault();
+currentOrder=[
+'Заявка в ТД Стройкомплект',
+'Объект: '+(el('object').value||'Не указан'),
+'Категория: '+el('category').value,
+'Производитель: '+(el('brand').value||'Любой'),
+'Продукция: '+el('items').value,
+'Получение: '+el('deliveryType').value
+].join('\n');
+el('summary').textContent=currentOrder;
+try{
+const h=getHistory();
+h.unshift(currentOrder);
+localStorage.setItem('orders',JSON.stringify(h));
+}catch(e){}
+show('result');
+};
+function shareOrder(){
+location.href='https://t.me/share/url?url='+encodeURIComponent('https://td-strojkomplekt.clients.site/')+'&text='+encodeURIComponent(currentOrder);
+}
+function renderHistory(){
+el('history').replaceChildren();
+const h=getHistory();
+if(!h.length)el('history').textContent='Пока нет заявок';
+h.forEach(t=>{
+const b=document.createElement('button');
+b.textContent=t;
+b.style.whiteSpace='pre-wrap';
+b.onclick=()=>{currentOrder=t;el('summary').textContent=t;show('result')};
+el('history').appendChild(b);
+});
+}
+function clearHistory(){
+try{localStorage.removeItem('orders')}catch(e){}
+renderHistory();
+}
+</script>
+</body>
+</html>
